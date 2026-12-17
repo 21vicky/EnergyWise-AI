@@ -29,7 +29,7 @@ The project processes historical household electricity data, performs explorator
 
 The project follows an end-to-end Machine Learning pipeline.
 
-```text
+
              RAW DATASET
                   |
                   v
@@ -71,9 +71,7 @@ The project follows an end-to-end Machine Learning pipeline.
         - Consumption Analysis
         - Prediction
         - Model Performance
-```
 
----
 
 ## 📊 Dataset Information
 
