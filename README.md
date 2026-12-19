@@ -1,33 +1,61 @@
-# ⚡ EnergyWise AI – Electricity Consumption Prediction System
+<div align="center">
 
-An end-to-end Machine Learning project that analyzes historical household electricity consumption, discovers usage patterns, and predicts the next electricity measurement.
+<img src="assets/banner.svg" alt="EnergyWise AI" width="100%"/>
 
-Built using Python, Pandas, NumPy, Scikit-learn, Matplotlib, and Streamlit.
+<a href="https://github.com/21vicky/EnergyWise-AI">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=FBBF24&center=true&vCenter=true&width=760&height=45&lines=Analyze+4+years+of+household+electricity+data;Discover+hourly%2C+daily%2C+weekly+and+monthly+patterns;Predict+the+next+electricity+measurement;Compare+ML+against+a+persistence+baseline" alt="Typing animation" />
+</a>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"/>
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
+</p>
+
+<p>
+  <a href="#-overview">Overview</a> •
+  <a href="#-pipeline">Pipeline</a> •
+  <a href="#-dataset">Dataset</a> •
+  <a href="#-model-results">Results</a> •
+  <a href="#-screenshots">Screenshots</a> •
+  <a href="#%EF%B8%8F-run-it-locally">Run it</a> •
+  <a href="#%EF%B8%8F-limitations">Limitations</a>
+</p>
+
+<sub>⚡ <b>Day 26</b> of my <b>30 Days of AI/ML Projects</b> challenge</sub>
+
+</div>
 
 ---
 
-## 📌 Project Overview
+## 🎯 Overview
 
-**EnergyWise AI** is a Machine Learning-based electricity consumption analysis and prediction system.
+**EnergyWise AI** is an end-to-end Machine Learning project that analyzes historical household electricity consumption, discovers usage patterns, and predicts the next electricity measurement.
 
-The project processes historical household electricity data, performs Exploratory Data Analysis (EDA), engineers time-based features, trains a regression model, and presents insights through an interactive Streamlit dashboard.
+It processes the data, performs Exploratory Data Analysis (EDA), engineers time-based features, trains a regression model, and presents everything through an interactive Streamlit dashboard.
 
 ### ✨ Key Features
 
-- Historical electricity consumption analysis.
-- Data cleaning and preprocessing.
-- Time-based feature engineering.
-- Hourly, daily, weekly, and monthly consumption visualizations.
-- Electricity consumption prediction.
-- Machine Learning model evaluation.
-- Baseline model comparison.
-- Interactive Streamlit dashboard.
+| | Feature |
+|---|---|
+| 🧹 | Data cleaning and preprocessing |
+| 🕒 | Time-based feature engineering |
+| 📊 | Hourly, daily, weekly and monthly consumption visualizations |
+| 🔮 | Electricity consumption prediction |
+| 🏁 | Baseline model comparison |
+| 📈 | Model evaluation with MAE, RMSE and R² |
+| 🖥️ | Interactive Streamlit dashboard |
 
----
+## 🔄 Pipeline
 
-## 🔄 End-to-End Project Workflow
+<div align="center">
+  <img src="assets/flow.svg" alt="EnergyWise AI pipeline" width="100%"/>
+</div>
 
-The following diagram illustrates the complete Machine Learning pipeline.
+<details>
+<summary><b>🔍 Show the detailed workflow diagram</b></summary>
 
 ```mermaid
 flowchart TD
@@ -75,135 +103,104 @@ flowchart TD
     G --> G4["Model Performance"]
 ```
 
-### Project Pipeline
+</details>
 
 | Stage | Description |
 |---|---|
-| Data Collection | Download historical household electricity data |
-| Preprocessing | Clean data, handle missing values, and process timestamps |
-| Feature Engineering | Extract date and time features and create the prediction target |
-| EDA | Analyze consumption patterns through visualizations |
-| Model Training | Train a regression model and persistence baseline |
-| Evaluation | Compare predictions using MAE, RMSE, and R² |
-| Deployment | Present results through an interactive Streamlit dashboard |
+| 📥 Data Collection | Download historical household electricity data |
+| 🧹 Preprocessing | Clean data, handle missing values, and process timestamps |
+| ⚙️ Feature Engineering | Extract date and time features and create the prediction target |
+| 📊 EDA | Analyze consumption patterns through visualizations |
+| 🤖 Model Training | Train a regression model and a persistence baseline |
+| 📈 Evaluation | Compare predictions using MAE, RMSE, and R² |
+| 🚀 Deployment | Present results through an interactive Streamlit dashboard |
 
 ---
 
-## 📊 Dataset Information
+## 📊 Dataset
 
-**Dataset:** Individual Household Electric Power Consumption
+**Individual Household Electric Power Consumption** from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption) (Dataset ID: 235).
 
-**Source:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption)
+<div align="center">
 
-**Dataset ID:** 235
+| 📍 Location | 📅 Period | 🗂️ Records | ⏱️ Frequency |
+|:---:|:---:|:---:|:---:|
+| France | 16 Dec 2006 → 26 Nov 2010 | 2,075,259 | ~1 minute |
 
-| Property | Description |
-|---|---|
-| Location | France |
-| Start Date | 16 December 2006 |
-| End Date | 26 November 2010 |
-| Original Records | 2,075,259 |
-| Data Frequency | Approximately one-minute intervals |
-| Data Type | Household electricity consumption |
+</div>
 
-### Dataset Features
+**Features:** `Global_active_power` · `Global_reactive_power` · `Voltage` · `Global_intensity` · `Sub_metering_1` · `Sub_metering_2` · `Sub_metering_3`
 
-- `Global_active_power`
-- `Global_reactive_power`
-- `Voltage`
-- `Global_intensity`
-- `Sub_metering_1`
-- `Sub_metering_2`
-- `Sub_metering_3`
-
-The dataset contains historical electricity consumption measurements from a single household.
-
-**Note:** This project uses historical data. It does not provide real-time electricity monitoring.
-
----
+> **Note:** The dataset contains historical measurements from a single household. This project does not provide real-time electricity monitoring.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
-| Pandas | Data manipulation and preprocessing |
-| NumPy | Numerical operations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Scikit-learn | Machine Learning |
-| Streamlit | Interactive dashboard |
-| Joblib | Model serialization |
+| 🐍 Python | Main programming language |
+| 🐼 Pandas | Data manipulation and preprocessing |
+| 🔢 NumPy | Numerical operations |
+| 📉 Matplotlib | Data visualization |
+| 🎨 Seaborn | Statistical visualization |
+| 🤖 Scikit-learn | Machine Learning |
+| 🖥️ Streamlit | Interactive dashboard |
+| 💾 Joblib | Model serialization |
 
 ---
 
-## 🧠 Machine Learning Approach
+## 🧠 Model Results
 
-### Algorithm
+**Algorithm:** `HistGradientBoostingRegressor`, a gradient boosting algorithm that learns patterns from historical electricity measurements to predict the next one.
 
-**HistGradientBoostingRegressor**
+**Baseline:** a persistence model that predicts the next measurement using the current `Global_active_power` value.
 
-A gradient boosting regression algorithm used to learn patterns from historical electricity measurements and predict the next measurement.
-
-### Baseline Comparison
-
-The trained model is compared against a persistence baseline.
-
-The baseline predicts the next measurement using the current `Global_active_power` value.
-
-### Model Evaluation Results
-
-| Model | MAE | RMSE | R² Score |
+| Model | MAE ↓ | RMSE ↓ | R² ↑ |
 |---|---:|---:|---:|
-| Baseline | 0.070069 | 0.220721 | 0.936453 |
-| HistGradientBoosting | 0.080385 | 0.212770 | 0.940948 |
+| Persistence Baseline | **0.070069** | 0.220721 | 0.936453 |
+| HistGradientBoosting | 0.080385 | **0.212770** | **0.940948** |
 
-### Results Analysis
+### 💡 What this tells us
 
-- HistGradientBoosting achieves a better RMSE.
-- HistGradientBoosting achieves a better R² score.
-- The baseline achieves a better MAE.
-- The Machine Learning model does not outperform the baseline on every metric.
+- ✅ HistGradientBoosting achieves a better **RMSE**.
+- ✅ HistGradientBoosting achieves a better **R²** score.
+- ⚠️ The baseline achieves a better **MAE**.
+- The Machine Learning model does **not** outperform the baseline on every metric. This is exactly why multiple evaluation metrics matter when assessing regression models.
 
-This comparison demonstrates why multiple evaluation metrics are important when assessing regression models.
+### 📏 Metrics explained
+
+| Metric | Meaning |
+|---|---|
+| MAE | Average absolute difference between actual and predicted values |
+| RMSE | Penalizes larger prediction errors more heavily |
+| R² Score | Measures how well the model explains variation in the target |
 
 ---
 
-## 📸 Application Screenshots
+## 📸 Screenshots
 
-### 1. Dashboard Overview
+<table>
+  <tr>
+    <td align="center"><b>📋 Dashboard Overview</b><br/><sub>Consumption information and dataset preview</sub><br/><img src="screenshots/dashboard_overview.png" alt="Dashboard Overview"/></td>
+    <td align="center"><b>📊 Consumption Analysis</b><br/><sub>Patterns across different time periods</sub><br/><img src="screenshots/consumption_analysis.png" alt="Consumption Analysis"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>🔮 Electricity Prediction</b><br/><sub>Enter input features and generate a prediction</sub><br/><img src="screenshots/prediction.png" alt="Electricity Prediction"/></td>
+    <td align="center"><b>📈 Model Performance</b><br/><sub>Evaluation metrics and prediction comparisons</sub><br/><img src="screenshots/model_performance.png" alt="Model Performance"/></td>
+  </tr>
+</table>
 
-Displays electricity consumption information and a preview of the dataset.
+### 🎯 Actual vs Predicted
 
-![Dashboard Overview](screenshots/dashboard_overview.png)
-
-### 2. Consumption Analysis
-
-Visualizes electricity consumption patterns across different time periods.
-
-![Consumption Analysis](screenshots/consumption_analysis.png)
-
-### 3. Electricity Prediction
-
-Allows users to enter electricity-related input features and generate a prediction.
-
-![Electricity Prediction](screenshots/prediction.png)
-
-### 4. Model Performance
-
-Displays model evaluation metrics and prediction comparisons.
-
-![Model Performance](screenshots/model_performance.png)
-
-### 5. Actual vs Predicted
-
-Visual comparison between actual and predicted electricity consumption.
-
-![Actual vs Predicted](outputs/plots/actual_vs_predicted.png)
+<div align="center">
+  <img src="outputs/plots/actual_vs_predicted.png" alt="Actual vs Predicted" width="85%"/>
+</div>
 
 ---
 
 ## 📂 Project Structure
+
+<details>
+<summary><b>Click to expand</b></summary>
 
 ```text
 EnergyWise-AI/
@@ -212,6 +209,8 @@ EnergyWise-AI/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
+│
+├── assets/                 # README banner and pipeline animation
 │
 ├── data/
 │   ├── raw/
@@ -245,100 +244,42 @@ EnergyWise-AI/
     └── evaluate.py
 ```
 
-**Note:** The raw dataset, processed datasets, and trained `.pkl` model are excluded from GitHub to avoid uploading large generated files. They are created locally by following the execution steps below.
+</details>
 
----
+> **Note:** The raw dataset, processed datasets, and trained `.pkl` model are excluded from GitHub to avoid uploading large generated files. They are created locally by following the steps below.
 
-## ⚙️ Installation and Execution
-
-### 1. Clone the Repository
+## ▶️ Run It Locally
 
 ```bash
+# 1. Clone
 git clone https://github.com/21vicky/EnergyWise-AI.git
 cd EnergyWise-AI
-```
 
-### 2. Create a Virtual Environment
-
-```bash
+# 2. Create and activate a virtual environment
 python -m venv venv
-```
+.\venv\Scripts\Activate.ps1      # Windows PowerShell
 
-### 3. Activate the Environment
-
-Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### 4. Install Dependencies
-
-```bash
+# 3. Install dependencies
 pip install -r requirements.txt
 ```
 
-### 5. Download the Dataset
+**4. Download the dataset** from the [UCI repository](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption), extract `household_power_consumption.txt`, and place it in `data/raw/`.
 
-Download the Individual Household Electric Power Consumption dataset from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption).
-
-Extract the file:
-
-```text
-household_power_consumption.txt
-```
-
-Place it inside:
-
-```text
-data/raw/
-```
-
-### 6. Run Data Preprocessing
+**5. Run the pipeline**
 
 ```bash
-python src/preprocessing.py
+python src/preprocessing.py     # clean and process the data
+python src/features.py          # feature engineering
+python src/visualization.py     # generate EDA plots
+python src/train.py             # train the model
+python src/evaluate.py          # evaluate against the baseline
 ```
 
-### 7. Perform Feature Engineering
-
-```bash
-python src/features.py
-```
-
-### 8. Generate Visualizations
-
-```bash
-python src/visualization.py
-```
-
-### 9. Train the Machine Learning Model
-
-```bash
-python src/train.py
-```
-
-### 10. Evaluate the Model
-
-```bash
-python src/evaluate.py
-```
-
-### 11. Launch the Streamlit Dashboard
+**6. Launch the dashboard**
 
 ```bash
 streamlit run app.py
 ```
-
----
-
-## 📈 Evaluation Metrics Explained
-
-| Metric | Meaning |
-|---|---|
-| MAE | Average absolute difference between actual and predicted values |
-| RMSE | Penalizes larger prediction errors more heavily |
-| R² Score | Measures how well the model explains variation in the target |
 
 ---
 
@@ -352,31 +293,37 @@ streamlit run app.py
 - Missing-value interpolation is performed before the chronological train-test split, which may introduce future-information leakage.
 - Further validation is required before using this approach in real-world energy systems.
 
----
+## 🎓 Learning Outcomes
 
-## 🎯 Learning Outcomes
-
-Through this project, I practiced:
-
-- Working with a large real-world dataset.
-- Handling missing values in time-series data.
-- Date and time feature engineering.
-- Exploratory Data Analysis.
-- Regression model development.
-- Chronological model evaluation.
-- Comparing Machine Learning models against a baseline.
-- Evaluating models using multiple regression metrics.
-- Building an interactive Streamlit application.
-- Organizing an end-to-end Machine Learning project.
-
----
+- [x] Working with a large real-world dataset
+- [x] Handling missing values in time-series data
+- [x] Date and time feature engineering
+- [x] Exploratory Data Analysis
+- [x] Regression model development
+- [x] Chronological model evaluation
+- [x] Comparing Machine Learning models against a baseline
+- [x] Evaluating models using multiple regression metrics
+- [x] Building an interactive Streamlit application
+- [x] Organizing an end-to-end Machine Learning project
 
 ## 👨‍💻 Author
 
-**Vignesh U.**
+<table>
+  <tr>
+    <td>
+      <b>Vignesh U</b><br/>
+      Full Stack Developer & Data Analyst<br/>
+      <sub>⚡ Day 26 · 30 Days of AI/ML Projects</sub><br/><br/>
+      <a href="https://github.com/21vicky"><img src="https://img.shields.io/badge/GitHub-21vicky-181717?style=flat-square&logo=github"/></a>
+      <a href="https://linkedin.com/in/vignesh1121"><img src="https://img.shields.io/badge/LinkedIn-vignesh1121-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>
+    </td>
+  </tr>
+</table>
 
-GitHub: [21vicky](https://github.com/21vicky)
+<div align="center">
 
-Project: **EnergyWise AI**
+⭐ **If you found this project useful, consider giving it a star!** ⭐
 
-**Day 26 – 30 Days of AI/ML Projects** ⚡
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:fbbf24,100:22d3ee&height=100&section=footer" width="100%" alt=""/>
+
+</div>
